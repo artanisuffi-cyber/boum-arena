@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1633">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Boum Arena</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- Polices : Bungee (gros titres) + Chakra Petch (interface). Sans internet, le jeu prend une police du système. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- Interface pendant la partie -->
+  <div id="hud" class="hidden">
+    <div class="top">
+      <div class="top-left">
+        <button id="btnPause" class="round-btn" aria-label="Menu">☰</button>
+        <div id="turnCard" class="hidden">
+          <canvas id="turnPortrait"></canvas>
+          <div class="tc-txt"><b id="turnName"></b><small>À toi !</small></div>
+        </div>
+      </div>
+      <div id="banner"></div>
+      <div class="top-right">
+        <button id="btnSound" class="round-btn" aria-label="Son">🔊</button>
+        <button class="round-btn btnFull" aria-label="Plein écran">⛶</button>
+      </div>
+    </div>
+    <div id="panel" class="hidden">
+      <div id="statuts"></div>
+      <div id="cibles" class="hidden"></div>
+      <div id="aimInfo"></div>
+      <div class="panel-row">
+        <div id="actions"></div>
+        <button id="btnFire"><span class="cross"></span><span id="fireLabel">Tirer</span></button>
+      </div>
+    </div>
+    <div id="help"></div>
+    <div id="splash"></div>
+    <div id="alerte"></div>
+  </div>
+
+  <!-- Écran titre -->
+  <div id="screenTitle" class="screen">
+    <div class="card title-card">
+      <h1 class="logo"><span class="l1">BOUM</span><span class="l2">ARENA</span></h1>
+      <p class="sub">Choisis ton tank, vise, et sois le dernier debout.</p>
+      <button id="btnPlay" class="big">Jouer</button>
+      <button id="btnOnline" class="big">Jouer en ligne</button>
+      <p class="credit">Inspiré de <b>Brawlbots</b> sur <b>Plato</b>. Jeu privé, fait entre potes.</p>
+      <button class="ghost btnFull">Plein écran</button>
+    </div>
+  </div>
+
+  <!-- Jeu en ligne : salon avec un code -->
+  <div id="screenOnline" class="screen">
+    <div class="card setup-card">
+      <h2>Jouer en ligne</h2>
+      <div id="onSalon" class="hidden">
+        <p class="sub">Code du salon : <b id="onCodeAff" class="on-code"></b></p>
+        <p id="onAttente" class="sub"></p>
+      </div>
+      <div id="onJoueurs" class="slots"></div>
+      <div id="onChoix">
+        <div class="row end">
+          <button id="onCreer" class="big">Créer un salon</button>
+        </div>
+        <div class="row end">
+          <input id="onCode" class="on-input" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters">
+          <button id="onRejoindre" class="big">Rejoindre</button>
+        </div>
+      </div>
+      <div id="onHote" class="hidden">
+        <button id="onCarte" class="map-row"><span class="mr-txt"><small>Carte</small><b id="onCarteNom">Aléatoire</b></span><span class="mr-go">Changer ▸</span></button>
+        <div class="row end"><button id="onOrdi" class="ghost">+ Ordi</button></div>
+      </div>
+      <p id="onMsg" class="sub on-msg"></p>
+      <div class="row end">
+        <button id="onRetour" class="ghost">Retour</button>
+        <button id="onLancer" class="big hidden">Lancer la partie</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Préparation de la partie -->
+  <div id="screenSetup" class="screen">
+    <div class="card setup-card">
+      <h2>Nouvelle partie</h2>
+      <div class="row">
+        <span>Joueurs :</span>
+        <div id="nbPlayers" class="seg">
+          <button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button>
+        </div>
+      </div>
+      <div id="modeRow" class="row">
+        <span>Mode :</span>
+        <div id="modeSeg" class="seg">
+          <button data-m="solo">Chacun pour soi</button><button data-m="equipes">2 contre 2</button>
+        </div>
+      </div>
+      <div id="slots"></div>
+      <button id="btnCarte" class="map-row">
+        <canvas id="carteThumb"></canvas>
+        <span class="mr-txt"><small>Carte</small><b id="carteNom">Aléatoire</b></span>
+        <span class="mr-go">Changer ▸</span>
+      </button>
+      <div class="row end">
+        <button id="btnBack" class="ghost">Retour</button>
+        <button id="btnStart" class="big">Lancer la partie</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Choix d'un robot (carrousel) -->
+  <div id="picker" class="screen opaque">
+    <div class="sel">
+      <header class="sel-head">
+        <button id="btnPickerClose" class="round-btn" aria-label="Retour">‹</button>
+        <h2 id="pickerTitle">Choisis ton tank</h2>
+        <div id="selDots" class="sel-dots"></div>
+      </header>
+      <div class="sel-main">
+        <div id="carousel" class="carousel">
+          <div id="selTrack" class="track"></div>
+          <button id="selPrev" class="arrow prev" aria-label="Robot précédent"></button>
+          <button id="selNext" class="arrow next" aria-label="Robot suivant"></button>
+        </div>
+        <aside class="sel-info">
+          <h3 id="selName"></h3>
+          <p id="selDesc"></p>
+          <div id="selStats"></div>
+        </aside>
+      </div>
+      <footer class="sel-foot">
+        <div id="selPowers"></div>
+        <button id="btnConfirm" class="big confirm">Confirmer</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Fiche d'un pouvoir -->
+  <div id="powerModal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmNom">
+      <div class="pm-top">
+        <span id="pmIcone" class="pm-icone"></span>
+        <div>
+          <small id="pmType"></small>
+          <h3 id="pmNom"></h3>
+        </div>
+      </div>
+      <p id="pmDesc"></p>
+      <button id="pmOk" class="big">OK</button>
+    </div>
+  </div>
+
+  <!-- Choix de la carte -->
+  <div id="mapPicker" class="screen">
+    <div class="card picker-card">
+      <h2>Choisis la carte</h2>
+      <p class="sub legend"><span class="lg dur"></span> bord sombre + boulons = indestructible · <span class="lg mou"></span> le reste se casse</p>
+      <div id="mapGrid"></div>
+      <div class="row end"><button id="btnMapClose" class="ghost">Fermer</button></div>
+    </div>
+  </div>
+
+  <!-- Écran "passe le téléphone" -->
+  <div id="screenCover" class="screen opaque">
+    <div class="card cover-card">
+      <canvas id="coverPortrait" class="portrait"></canvas>
+      <h2 id="coverTitle"></h2>
+      <p class="sub">Les autres, ne regardez pas l'écran 👀</p>
+      <button id="btnReady" class="big">Je suis prêt</button>
+    </div>
+  </div>
+
+  <!-- Fin de partie -->
+  <div id="screenOver" class="screen">
+    <div class="card over-card">
+      <canvas id="winPortrait" class="portrait"></canvas>
+      <h2 id="overTitle"></h2>
+      <p id="overSub" class="sub"></p>
+      <div class="row center">
+        <button id="btnMenu" class="ghost">Menu</button>
+        <button id="btnAgain" class="big">Rejouer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="screenPause" class="screen">
+    <div class="card pause-card">
+      <h2>Pause</h2>
+      <button id="btnResume" class="big">Reprendre</button>
+      <button id="btnEffets" class="ghost">Effets : forts</button>
+      <button id="btnRestart" class="ghost">Recommencer</button>
+      <button id="btnQuit" class="ghost">Menu principal</button>
+    </div>
+  </div>
+
+  <!-- Conseil téléphone vertical -->
+  <div id="rotate">
+    <div class="phone">📱</div>
+    <p>Tourne ton téléphone en mode paysage</p>
+    <button id="btnRotateOk" class="ghost">Continuer quand même</button>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/robots.js"></script>
+  <script src="js/pouvoirs.js"></script>
+  <script src="js/terrain.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/bonus.js"></script>
+  <script src="js/pouvoirs2.js"></script>
+  <script src="js/tanks.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

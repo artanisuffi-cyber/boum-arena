@@ -1,0 +1,237 @@
+{
+ "theme": null,
+ "format": "mp3",
+ "formats": [
+  "mp3"
+ ],
+ "sounds": [
+  {
+   "name": "boum_1",
+   "file": "boum_1.mp3",
+   "files": [
+    "boum_1.mp3"
+   ],
+   "sound": "explosion/big",
+   "dur_s": 2.879,
+   "lufs_max": -16.7,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "boum_2",
+   "file": "boum_2.mp3",
+   "files": [
+    "boum_2.mp3"
+   ],
+   "sound": "explosion/big",
+   "dur_s": 2.745,
+   "lufs_max": -17.6,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "boum_3",
+   "file": "boum_3.mp3",
+   "files": [
+    "boum_3.mp3"
+   ],
+   "sound": "explosion/big",
+   "dur_s": 2.732,
+   "lufs_max": -17.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "boum_4",
+   "file": "boum_4.mp3",
+   "files": [
+    "boum_4.mp3"
+   ],
+   "sound": "explosion/big",
+   "dur_s": 2.71,
+   "lufs_max": -18.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "tir_1",
+   "file": "tir_1.mp3",
+   "files": [
+    "tir_1.mp3"
+   ],
+   "sound": "rocket/launch",
+   "dur_s": 7.955,
+   "lufs_max": -14.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "tir_2",
+   "file": "tir_2.mp3",
+   "files": [
+    "tir_2.mp3"
+   ],
+   "sound": "rocket/launch",
+   "dur_s": 6.591,
+   "lufs_max": -18.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "tir_3",
+   "file": "tir_3.mp3",
+   "files": [
+    "tir_3.mp3"
+   ],
+   "sound": "rocket/launch",
+   "dur_s": 8.14,
+   "lufs_max": -15.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "saut_1",
+   "file": "saut_1.mp3",
+   "files": [
+    "saut_1.mp3"
+   ],
+   "sound": "jump/spring",
+   "dur_s": 0.708,
+   "lufs_max": -16.6,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "saut_2",
+   "file": "saut_2.mp3",
+   "files": [
+    "saut_2.mp3"
+   ],
+   "sound": "jump/spring",
+   "dur_s": 0.714,
+   "lufs_max": -16.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "saut_3",
+   "file": "saut_3.mp3",
+   "files": [
+    "saut_3.mp3"
+   ],
+   "sound": "jump/spring",
+   "dur_s": 0.678,
+   "lufs_max": -17.1,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "plouf",
+   "file": "plouf.mp3",
+   "files": [
+    "plouf.mp3"
+   ],
+   "sound": "splash/big",
+   "dur_s": 1.637,
+   "lufs_max": -18.6,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "clic",
+   "file": "clic.mp3",
+   "files": [
+    "clic.mp3"
+   ],
+   "sound": "keyboard/mechanical",
+   "dur_s": 0.315,
+   "lufs_max": -18.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "victoire",
+   "file": "victoire.mp3",
+   "files": [
+    "victoire.mp3"
+   ],
+   "sound": "win/fanfare",
+   "dur_s": 2.902,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "C5"
+  },
+  {
+   "name": "touche_1",
+   "file": "touche_1.mp3",
+   "files": [
+    "touche_1.mp3"
+   ],
+   "sound": "hammer/drop",
+   "dur_s": 0.958,
+   "lufs_max": -15.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "touche_2",
+   "file": "touche_2.mp3",
+   "files": [
+    "touche_2.mp3"
+   ],
+   "sound": "hammer/drop",
+   "dur_s": 0.951,
+   "lufs_max": -15.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "touche_3",
+   "file": "touche_3.mp3",
+   "files": [
+    "touche_3.mp3"
+   ],
+   "sound": "hammer/drop",
+   "dur_s": 0.937,
+   "lufs_max": -15.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  }
+ ]
+}
