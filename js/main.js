@@ -553,7 +553,7 @@
   function ouvrirEnLigne() {
     retour = 'online';
     show('screenOnline');
-    onMsg(window.mqtt ? '' : 'Le jeu en ligne a besoin d\'internet.');
+    onMsg(window.mqtt ? '' : 'Le jeu en ligne charge encore (il faut internet). Réessaie dans un instant.');
     renderOnline();
   }
 
@@ -603,7 +603,7 @@
   }
 
   function creerSalon() {
-    if (!window.mqtt) return onMsg('Le jeu en ligne a besoin d\'internet.');
+    if (!window.mqtt) return onMsg('Le jeu en ligne charge encore (il faut internet). Réessaie dans un instant.');
     quitterEnLigne();
     const code = Array.from({ length: 4 }, () => LETTRES[Math.floor(Math.random() * LETTRES.length)]).join('');
     onMsg('Création du salon…');
@@ -674,7 +674,7 @@
   }
 
   function rejoindre() {
-    if (!window.mqtt) return onMsg('Le jeu en ligne a besoin d\'internet.');
+    if (!window.mqtt) return onMsg('Le jeu en ligne charge encore (il faut internet). Réessaie dans un instant.');
     const code = $('#onCode').value.trim().toUpperCase();
     if (code.length !== 4) return onMsg('Le code fait 4 lettres.');
     quitterEnLigne();

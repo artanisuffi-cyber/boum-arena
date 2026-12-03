@@ -379,7 +379,8 @@
       this.resize();
     }
     resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // qualite baisse toute seule si le PC rame (voir draw) : moins de pixels à dessiner
+      const dpr = Math.min(window.devicePixelRatio || 1, 2) * (this.qualite || 1);
       const cw = window.innerWidth, ch = window.innerHeight;
       this.canvas.width = Math.round(cw * dpr); this.canvas.height = Math.round(ch * dpr);
       this.dpr = dpr; this.cw = cw; this.ch = ch;
@@ -446,6 +447,10 @@
     draw(world, view) {
       const ctx = this.ctx, now = performance.now(), dt = Math.min(0.05, (now - this.last) / 1000);
       this.last = now;
+      // PC lent : plus de 22 ms par image en moyenne pendant 1,5 s -> on dessine en plus basse résolution
+      this.lent = (this.lent || 0) * 0.97 + dt * 0.03;
+      this.tLent = this.lent > 0.022 ? (this.tLent || 0) + dt : 0;
+      if (this.tLent > 1.5 && (this.qualite || 1) > 0.5) { this.qualite = (this.qualite || 1) - 0.25; this.tLent = 0; this.lent = 0.016; this.resize(); }
       const paused = view && view.paused, reduit = G.feel.reduit;
       if (world !== this.world) {
         this.world = world; this.effects = []; this.bg = bakeBackground(world); this.bfx = [];

@@ -212,7 +212,8 @@
     <button id="btnRotateOk" class="ghost">Continuer quand même</button>
   </div>
 
-  <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <!-- async : si ce site est lent, le jeu démarre quand même (seul le jeu en ligne l'attend) -->
+  <script async src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <script src="js/relais.js"></script>
   <script src="js/core.js"></script>
   <script src="js/sprites.js"></script>
