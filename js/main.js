@@ -538,7 +538,7 @@
   }
 
   // ---------- Jeu en ligne ----------
-  // Connexion directe entre les appareils (PeerJS, gratuit, pas de serveur à nous).
+  // Les appareils se parlent par un relais public gratuit (voir js/relais.js).
   // L'hôte crée un salon avec un code. Chacun choisit son tir sur son appareil ; l'hôte rassemble les tirs
   // et les renvoie à tous avec l'état des tanks. Comme le hasard a la même graine partout,
   // chaque écran joue exactement la même manche.
@@ -553,7 +553,7 @@
   function ouvrirEnLigne() {
     retour = 'online';
     show('screenOnline');
-    onMsg(window.Peer ? '' : 'Le jeu en ligne a besoin d\'internet.');
+    onMsg(window.mqtt ? '' : 'Le jeu en ligne a besoin d\'internet.');
     renderOnline();
   }
 
@@ -599,12 +599,11 @@
   }
 
   function nouveauPeer(id) {
-    // serveur de mise en relation gratuit de PeerJS (il ne fait que présenter les appareils)
-    return id ? new window.Peer(id) : new window.Peer();
+    return new G.Relais(id);
   }
 
   function creerSalon() {
-    if (!window.Peer) return onMsg('Le jeu en ligne a besoin d\'internet.');
+    if (!window.mqtt) return onMsg('Le jeu en ligne a besoin d\'internet.');
     quitterEnLigne();
     const code = Array.from({ length: 4 }, () => LETTRES[Math.floor(Math.random() * LETTRES.length)]).join('');
     onMsg('Création du salon…');
@@ -675,7 +674,7 @@
   }
 
   function rejoindre() {
-    if (!window.Peer) return onMsg('Le jeu en ligne a besoin d\'internet.');
+    if (!window.mqtt) return onMsg('Le jeu en ligne a besoin d\'internet.');
     const code = $('#onCode').value.trim().toUpperCase();
     if (code.length !== 4) return onMsg('Le code fait 4 lettres.');
     quitterEnLigne();
